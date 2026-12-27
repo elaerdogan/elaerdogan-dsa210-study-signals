@@ -66,4 +66,4 @@ Digital activity is not a measurement of total study duration or learning outcom
 
 ## Current status
 
-The ChatGPT export is pending. AI assistance was used to draft the analysis scaffold; it has been smoke-tested with synthetic inputs, not validated on the real export. No synthetic observations or unverified analysis results are included in this repository.
+The ChatGPT export is pending. The analysis scaffold has been smoke-tested with synthetic inputs, not validated on the real export. No synthetic observations or unverified analysis results are included in this repository.
