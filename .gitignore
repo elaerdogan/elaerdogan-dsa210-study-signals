@@ -1,0 +1,13 @@
+private/
+data/raw/
+data/private/
+**/conversations*.json
+**/chat.html
+**/History
+**/History.db*
+**/*.sqlite*
+**/*.zip
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.DS_Store

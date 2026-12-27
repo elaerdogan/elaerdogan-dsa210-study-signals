@@ -1,0 +1,1 @@
+Complete exams_template.csv with the verified Fall 2026 exam calendar before analysis. The two provided entries come from the existing repository. Raw files and unreviewed aggregates belong in the private/ folder, not this directory.
