@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Study Signals | Exam explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#102634;font:16px/1.5 system-ui}main{max-width:1040px;margin:auto;padding:36px 5%}header{display:flex;justify-content:space-between;gap:14px;font-size:13px;font-weight:650;border-bottom:1px solid #aec5c1;padding-bottom:14px}h1{font:normal clamp(36px,6vw,66px)/1.05 Georgia;letter-spacing:-.04em;margin:34px 0 16px}p{max-width:720px}section{background:#102634;color:white;padding:24px;border-radius:16px;margin:20px 0}label{font-size:14px}select{background:#fff;color:#102634;font:inherit;font-weight:600;border:1px solid #809b99;border-radius:7px;padding:8px;max-width:100%}.options{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.bars{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;height:148px;margin:16px 0 30px}.day{display:flex;flex-direction:column;align-items:center;justify-content:end;border-bottom:1px solid #77929a;position:relative;font-size:13px}.bar{width:74%;background:#60d7c6}.day:nth-child(n+12) .bar{background:#ffae77}.day small{position:absolute;top:103%;color:#c5d8dc}.stats{color:#cae3e4;font-size:14px;margin-top:12px}.key{color:#a8c7cd;font-size:13px}#result{font:normal 24px/1.35 Georgia}input{accent-color:#147a71;width:17px;height:17px;vertical-align:middle}@media(max-width:520px){section{padding:15px}.bars{gap:2px}.day{font-size:11px}header{font-size:11px}}
+</style>
+<main><header><span>STUDY SIGNALS</span><span>Ela Erdoğan · DSA 210 · Fall 2026</span></header>
+<h1>When did I start asking questions?</h1><p>Pick two exams to compare their last 14 days. The bars count course-related ChatGPT messages. Switch off title matching to see how much the result depends on short follow-ups.</p>
+<div class="options"><label><input id="titles" type="checkbox" checked> Include matches from conversation titles</label></div>
+<section><div class="key">Daily messages · Days −14 to −1 · Orange marks the final three days</div>
+<div id="rows"></div></section><div id="result" aria-live="polite"></div>
+<p>Both charts share a scale. A blank day means zero matches. Messages can include scheduling questions and miss offline study. The first match is limited by the 14-day window.</p></main>
+<script>
+const data=DATA_HERE;
+const rows=document.querySelector('#rows'),titles=document.querySelector('#titles');
+const picks=[4,3].map((v,i)=>{
+ const panel=document.createElement('div');panel.innerHTML='<p><select aria-label="Exam '+(i+1)+'"></select></p><div class="bars"></div><div class="stats"></div>';rows.append(panel);
+ const s=panel.querySelector('select');data.forEach((e,j)=>s.add(new Option(e.label,j)));s.value=v;s.onchange=draw;return s});
+const sum=a=>a.reduce((x,y)=>x+y,0);
+function draw(){
+ const series=picks.map(s=>data[s.value][titles.checked?'all':'direct']),max=Math.max(1,...series.flat());
+ series.forEach((a,i)=>{
+ const panel=picks[i].closest('div');
+ panel.querySelector('.bars').innerHTML=a.map((v,j)=>'<div class="day">'+(v||'')+'<div class="bar" style="height:'+v/max*80+'%"></div><small>−'+(14-j)+'</small></div>').join('');
+ panel.querySelector('.stats').textContent='Earlier week '+sum(a.slice(0,7))+'  ·  Final week '+sum(a.slice(7))+'  ·  Last three days '+sum(a.slice(11))+' of '+sum(a)
+ });
+ const matches=data.map(e=>e[titles.checked?'all':'direct']).filter(a=>sum(a.slice(7))>sum(a.slice(0,7))).length;
+ document.querySelector('#result').textContent='Across all nine exams, '+matches+' showed an increase in the final week under this rule.'
+}
+titles.onchange=draw;draw()
+</script></html>
